@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>SkyPaws – Play the Free Flying Cat Arcade Game</title>
+    <meta
+      name="description"
+      content="Flap through floating ruins as a winged cat in SkyPaws. Play free in your browser, beat your best score and climb the top 100 leaderboard."
+    />
+    <link rel="canonical" href="{{ORIGIN}}/" />
+    <meta name="theme-color" content="#fff9ea" />
+    <meta property="og:title" content="SkyPaws – Flying Cat Arcade Game" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ORIGIN}}/" />
+    <meta property="og:description" content="One tap to fly. How many gates can your cat clear?" />
+    <meta property="og:image" content="{{ORIGIN}}/art/share.png" />
+    <meta
+      property="og:image:alt"
+      content="The orange winged SkyPaws cat flying over a pixel-art mountain valley"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/art/icon.png" />
+    <link rel="preload" href="/fonts/press.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "SkyPaws",
+        "url": "{{ORIGIN}}/",
+        "image": "{{ORIGIN}}/art/share.png",
+        "description": "Guide a winged cat through stone gates in a one-tap arcade game.",
+        "genre": "Arcade",
+        "gamePlatform": "Web browser",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "playMode": "https://schema.org/SinglePlayer"
+      }
+    </script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 10l5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="ask" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.4 9a2.65 2.65 0 1 1 4.2 2.15Q12 12 12 13.5M12 17h.01" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+      </symbol>
+      <symbol id="shrink" viewBox="0 0 24 24">
+        <path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5" />
+      </symbol>
+      <symbol id="edit" viewBox="0 0 24 24">
+        <path
+          d="m15 5 4 4M4 20l4.7-.8L21 7a1.7 1.7 0 0 0 0-2.4L19.4 3A1.7 1.7 0 0 0 17 3L4.8 15.3z"
+        />
+      </symbol>
+      <symbol id="mouse" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7" />
+        <path d="M12 6v4" />
+      </symbol>
+      <symbol id="tap" viewBox="0 0 24 24">
+        <path
+          d="M8 9a5 5 0 1 1 9-3M11 14V6a1.65 1.65 0 0 1 3.3 0v5l5.1 1a2.3 2.3 0 0 1 1.6 2.5L20 21H10l-5-6a1.7 1.7 0 0 1 2.2-2.5l3 2"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap navbar">
+        <h1><img src="/art/cat.png" class="logo" alt="" />SkyPaws</h1>
+        <nav aria-label="Game tools">
+          <button id="player-name" aria-haspopup="dialog" aria-controls="editor">
+            <svg aria-hidden="true"><use href="#edit" /></svg><span>Add name</span>
+          </button>
+          <button id="help" aria-label="How to play" title="How to play">
+            <svg><use href="#ask" /></svg><span>How to play</span>
+          </button>
+          <button id="audio" aria-label="Mute sound" title="Mute sound">
+            <svg><use href="#volume" /></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="arcade" aria-label="SkyPaws flying cat game">
+        <div id="screen">
+          <div id="stage">
+            <canvas
+              width="320"
+              height="240"
+              aria-label="Fly through gaps in the stone gates. Tap, click or press Space to flap."
+              >SkyPaws needs a browser with canvas support.</canvas
+            >
+            <div class="hud">
+              <div id="best"><img src="/art/cup.png" alt="" />Best <span>0</span></div>
+              <button id="pause" aria-label="Pause game" title="Pause (P)" hidden><i></i></button>
+              <button id="full" aria-label="Full screen" title="Full screen (F)">
+                <svg><use href="#expand" /></svg>
+              </button>
+            </div>
+            <output id="score" aria-live="off" hidden>0</output>
+            <div id="menu">
+              <img id="title" src="/art/title.png" alt="SkyPaws" />
+              <button class="primary" id="play" disabled><i></i>Play</button>
+            </div>
+            <div id="overlay" hidden>
+              <div class="result">
+                <h2 id="message">Game over</h2>
+                <div class="results">
+                  <div>Score <b id="last">0</b></div>
+                  <div>Best <b id="high">0</b></div>
+                </div>
+                <div id="record" hidden>New best!</div>
+                <button id="again" class="primary">Retry</button>
+                <button id="home">Main menu</button>
+              </div>
+            </div>
+            <noscript>Enable JavaScript to play SkyPaws.</noscript>
+          </div>
+        </div>
+        <div class="controls">
+          <span
+            ><kbd>Space</kbd> or <svg><use href="#mouse" /></svg> Click or
+            <svg><use href="#tap" /></svg> Tap to flap</span
+          >
+          <span><kbd>P</kbd> Pause</span>
+        </div>
+      </section>
+      <aside aria-labelledby="board-title">
+        <div class="board-heading">
+          <img src="/art/cup.png" alt="" />
+          <h2 id="board-title">Leaderboard</h2>
+          <span>Top 100</span>
+        </div>
+        <div class="col-labels row"><span>Rank</span><span>Player</span><span>Score</span></div>
+        <div class="list">
+          <ol id="leaders" aria-label="Top 100 players"></ol>
+          <div class="empty" hidden>
+            <img src="/art/podium.png" alt="" />
+            <h3>No scores yet</h3>
+            <p>Clear a gate to claim the top spot!</p>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="row">
+            <span id="rank">–</span>
+            <div class="player">
+              <img src="/art/icon.png" alt="" /><span id="nickname">You</span>
+              <button id="rename" title="Edit nickname" aria-label="Edit nickname">
+                <svg><use href="#edit" /></svg>
+              </button>
+            </div>
+            <strong id="personal">0</strong>
+          </div>
+          <div id="status" role="status" hidden></div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="guide" aria-labelledby="instructions">
+      <button class="close" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <h2 id="instructions">How to play</h2>
+      <p>
+        Guide your winged cat through the ruins. Clear a stone gate to score one point. Hit a gate
+        or the ground and the flight ends.
+      </p>
+      <ul>
+        <li><b>Flap</b> with Space, a click or a tap. Release to fall.</li>
+        <li><b>Pause</b> with P or the pause button.</li>
+        <li><b>Retry</b> with Space or the Retry button.</li>
+      </ul>
+      <p>
+        Your best flight from this browser is saved automatically. The top 100 players appear on the
+        board. Choose Add name to pick a public nickname. You can edit it anytime.
+      </p>
+      <button class="primary done">Got it</button>
+    </dialog>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <button class="close" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <h2 id="edit-title">Nickname</h2>
+      <form>
+        <label for="name">Choose a public nickname</label>
+        <input
+          id="name"
+          placeholder="Your nickname"
+          autocomplete="off"
+          minlength="2"
+          maxlength="14"
+          required
+          pattern="[A-Za-z0-9_\-]{2,14}"
+          aria-describedby="hint"
+        />
+        <p id="hint">
+          Use 2–14 letters, numbers, dashes or underscores. Keep personal details private.
+        </p>
+        <p id="error" role="alert"></p>
+        <button class="primary">Save</button>
+      </form>
+    </dialog>
+  </body>
+</html>

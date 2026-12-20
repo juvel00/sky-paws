@@ -1,0 +1,35 @@
+{
+  "name": "skypaws",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "deploy": "node scripts/cloudflare.js deploy",
+    "cloudflare:login": "wrangler login",
+    "cloudflare:check": "node scripts/cloudflare.js check",
+    "cloudflare:preview": "node scripts/cloudflare.js preview",
+    "test:cloudflare": "node test/cloudflare.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.js",
+    "art": "node scripts/art.js",
+    "format": "prettier --write server.js public/*.js public/*.css public/*.html scripts/*.js test/*.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "wrangler": "4.174.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": false,
+    "printWidth": 100
+  }
+}
